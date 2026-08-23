@@ -3,33 +3,66 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="style.css">
     <title>課題提出用WEBページ</title>
+    <!-- CSSファイルの読み込み -->
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <h1>つっきー</h1>
+    <!-- ヘッダー・タイトル -->
+    <h1>つっきー のポートフォリオ</h1>
 
-    <table>
-      <tr>
-        <th>開発ステップ</th>
-        <th>リンク先</th>
-        <th>内容の紹介</th>
-      </tr>
-      <tr>
-        <td><strong>ステップ1</strong></td>
-        <td><a href="https://あなたのユーザー名.github.io/リポジトリ名/">作成したWebサイト</a></td>
-        <td>自作の●×ゲームで遊べます！</td>
-      </tr>
-      <tr>
-        <td><strong>ステップ2</strong></td>
-        <td><a href="https://github.com/あなたのユーザー名/リポジトリ名">GitHubソースコード</a></td>
-        <td>JavaScriptのロジックを公開中</td>
-      </tr>
-      <tr>
-        <td><strong>ステップ3</strong></td>
-        <td><a href="https://getbootstrap.com/">Bootstrap公式サイト</a></td>
-        <td>デザインに使用したフレームワーク</td>
-      </tr>
-    </table>
+    <!-- 開発ステップの提出用テーブル -->
+    <section class="section">
+      <h2>開発ステップ</h2>
+      <table>
+        <tr>
+          <th>開発ステップ</th>
+          <th>リンク先</th>
+          <th>内容の紹介</th>
+        </tr>
+        <tr>
+          <td><strong>ステップ1</strong></td>
+          <td><a href="https://あなたのユーザー名.github.io/リポジトリ名/">作成したWebサイト</a></td>
+          <td>自作の●×ゲームで遊べます！</td>
+        </tr>
+        <tr>
+          <td><strong>ステップ2</strong></td>
+          <td><a href="https://github.com/あなたのユーザー名/リポジトリ名">GitHubソースコード</a></td>
+          <td>JavaScriptのロジックを公開中</td>
+        </tr>
+        <tr>
+          <td><strong>ステップ3</strong></td>
+          <td><a href="https://getbootstrap.com/">Bootstrap公式サイト</a></td>
+          <td>デザインに使用したフレームワーク</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ●×ゲーム セクション -->
+    <section class="section game-section">
+      <h2>●×ゲーム（三目並べ）</h2>
+      
+      <!-- 状態（手番・勝敗）を表示するエリア -->
+      <h3 id="status">○ のターンです</h3>
+
+      <!-- 3×3のマス目 -->
+      <div id="board" class="board">
+        <div class="cell" data-index="0"></div>
+        <div class="cell" data-index="1"></div>
+        <div class="cell" data-index="2"></div>
+        <div class="cell" data-index="3"></div>
+        <div class="cell" data-index="4"></div>
+        <div class="cell" data-index="5"></div>
+        <div class="cell" data-index="6"></div>
+        <div class="cell" data-index="7"></div>
+        <div class="cell" data-index="8"></div>
+      </div>
+
+      <!-- リセットボタン -->
+      <button id="reset-button">ゲームをリセット</button>
+    </section>
+
+    <!-- JavaScriptファイルの読み込み -->
+    <script src="game.js"></script>
   </body>
 </html>
