@@ -23,7 +23,7 @@ h1 {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
 }
 
-/* 提出用テーブルのスタイル */
+/* テーブルスタイル */
 table {
   border-collapse: collapse;
   width: 100%;
@@ -50,18 +50,29 @@ a:hover {
   text-decoration: underline;
 }
 
-/* ●×ゲームのスタイル */
+/* ゲームエリア */
 .game-section {
   text-align: center;
+}
+
+.turn-selector {
+  margin: 12px 0 16px;
+  font-size: 15px;
+}
+
+.turn-selector label {
+  margin: 0 10px;
+  cursor: pointer;
 }
 
 #status {
   margin: 16px 0;
   color: #0070f3;
   font-size: 20px;
+  min-height: 30px;
 }
 
-/* 3×3のマス目配置 */
+/* 盤面 */
 .board {
   display: grid;
   grid-template-columns: repeat(3, 90px);
@@ -71,7 +82,6 @@ a:hover {
   margin: 20px auto;
 }
 
-/* 1つ1つのマス目の枠・大きさ */
 .cell {
   background-color: #ffffff;
   border: 2px solid #333;
@@ -90,7 +100,6 @@ a:hover {
   background-color: #eef3f8;
 }
 
-/* リセットボタン */
 #reset-button {
   padding: 10px 24px;
   font-size: 16px;
