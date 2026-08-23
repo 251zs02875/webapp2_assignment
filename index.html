@@ -4,11 +4,117 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>課題提出用WEBページ</title>
-    <!-- CSSファイルの読み込み -->
-    <link rel="stylesheet" href="style.css">
+    <style>
+      body {
+        font-family: sans-serif;
+        color: #333;
+        background-color: #f7f9fa;
+        max-width: 700px;
+        margin: 30px auto;
+        padding: 0 20px;
+        line-height: 1.6;
+      }
+
+      h1 {
+        text-align: center;
+        color: #0070f3;
+        border-bottom: 2px solid #0070f3;
+        padding-bottom: 8px;
+      }
+
+      .section {
+        background-color: #ffffff;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 24px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+      }
+
+      /* 提出用テーブルのスタイル */
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 12px;
+      }
+
+      th, td {
+        border: 1px solid #dfe2e5;
+        padding: 10px 12px;
+        text-align: left;
+      }
+
+      th {
+        background-color: #f0f4f8;
+        font-weight: bold;
+      }
+
+      a {
+        color: #0070f3;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* ●×ゲームのスタイル */
+      .game-section {
+        text-align: center;
+      }
+
+      #status {
+        margin: 16px 0;
+        color: #0070f3;
+        font-size: 20px;
+      }
+
+      /* 3×3のマス目配置 */
+      .board {
+        display: grid;
+        grid-template-columns: repeat(3, 90px);
+        grid-template-rows: repeat(3, 90px);
+        gap: 8px;
+        justify-content: center;
+        margin: 20px auto;
+      }
+
+      /* 1つ1つのマス目の枠・大きさ */
+      .cell {
+        background-color: #ffffff;
+        border: 2px solid #333;
+        border-radius: 8px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 40px;
+        font-weight: bold;
+        cursor: pointer;
+        user-select: none;
+        box-shadow: 0 2px 2px rgba(0, 0, 0, 0.05);
+      }
+
+      .cell:hover {
+        background-color: #eef3f8;
+      }
+
+      /* リセットボタン */
+      #reset-button {
+        padding: 10px 24px;
+        font-size: 16px;
+        font-weight: bold;
+        color: #fff;
+        background-color: #0070f3;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      #reset-button:hover {
+        background-color: #005bb5;
+      }
+    </style>
   </head>
   <body>
-    <!-- ヘッダー・タイトル -->
     <h1>つっきー のポートフォリオ</h1>
 
     <!-- 開発ステップの提出用テーブル -->
@@ -42,7 +148,7 @@
     <section class="section game-section">
       <h2>●×ゲーム（三目並べ）</h2>
       
-      <!-- 状態（手番・勝敗）を表示するエリア -->
+      <!-- 手番・勝敗メッセージ -->
       <h3 id="status">○ のターンです</h3>
 
       <!-- 3×3のマス目 -->
@@ -62,7 +168,96 @@
       <button id="reset-button">ゲームをリセット</button>
     </section>
 
-    <!-- JavaScriptファイルの読み込み -->
-    <script src="game.js"></script>
+    <!-- ゲームのプログラム処理 -->
+    <script>
+      'use strict';
+
+      // 盤面の状態（9マス分の配列）
+      let board = ['', '', '', '', '', '', '', '', ''];
+      let currentPlayer = '○';
+      let isGameActive = true;
+
+      // 勝利パターン（横3列、縦3列、斜め2列）
+      const winPatterns = [
+        [0, 1, 2],
+        [3, 4, 5],
+        [6, 7, 8],
+        [0, 3, 6],
+        [1, 4, 7],
+        [2, 5, 8],
+        [0, 4, 8],
+        [2, 4, 6]
+      ];
+
+      // HTML要素の取得
+      const statusDisplay = document.getElementById('status');
+      const cells = document.querySelectorAll('.cell');
+      const resetButton = document.getElementById('reset-button');
+
+      // マスをクリックしたときの処理
+      function handleCellClick(event) {
+        const clickedCell = event.target;
+        const clickedIndex = parseInt(clickedCell.getAttribute('data-index'));
+
+        // すでにマークがある、またはゲーム終了時はクリック無効
+        if (board[clickedIndex] !== '' || !isGameActive) {
+          return;
+        }
+
+        // 盤面配列と画面を更新
+        board[clickedIndex] = currentPlayer;
+        clickedCell.innerText = currentPlayer;
+
+        // 勝敗・引き分け判定
+        checkResult();
+      }
+
+      // 勝敗・引き分け判定
+      function checkResult() {
+        let roundWon = false;
+
+        for (let i = 0; i < winPatterns.length; i++) {
+          const [a, b, c] = winPatterns[i];
+          if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+            roundWon = true;
+            break;
+          }
+        }
+
+        if (roundWon) {
+          statusDisplay.innerText = `${currentPlayer} の勝ちです！ 🎉`;
+          isGameActive = false;
+          return;
+        }
+
+        // 引き分け判定
+        if (!board.includes('')) {
+          statusDisplay.innerText = '引き分けです！ 🤝';
+          isGameActive = false;
+          return;
+        }
+
+        // プレイヤー交代
+        currentPlayer = currentPlayer === '○' ? '×' : '○';
+        statusDisplay.innerText = `${currentPlayer} のターンです`;
+      }
+
+      // リセット処理
+      function resetGame() {
+        board = ['', '', '', '', '', '', '', '', ''];
+        currentPlayer = '○';
+        isGameActive = true;
+        statusDisplay.innerText = '○ のターンです';
+        cells.forEach(cell => {
+          cell.innerText = '';
+        });
+      }
+
+      // 各マスとボタンにクリックイベントを設定
+      cells.forEach(cell => {
+        cell.addEventListener('click', handleCellClick);
+      });
+      resetButton.addEventListener('click', resetGame);
+    </script>
   </body>
 </html>
