@@ -45,12 +45,12 @@ th:nth-child(1) {
 
 /* ▼ 2カラム目（リンク先）：そのまま維持 */
 th:nth-child(2) {
-  width: 45%;
+  width: 50%;
 }
 
 /* ▼ 3カラム目（内容の紹介）：少し狭める */
 th:nth-child(3) {
-  width: 40%;
+  width: 35%;
 }
 
 th {
