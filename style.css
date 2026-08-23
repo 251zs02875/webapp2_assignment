@@ -28,12 +28,29 @@ table {
   border-collapse: collapse;
   width: 100%;
   margin-top: 12px;
+  table-layout: fixed; /* 指定した幅の比率をきれいに保つ設定 */
 }
 
 th, td {
   border: 1px solid #dfe2e5;
   padding: 10px 12px;
   text-align: left;
+  word-break: break-word; /* テキストが枠をはみ出さないように折り返す */
+}
+
+/* ▼ 1カラム目（開発ステップ）：少し広げる */
+th:nth-child(1) {
+  width: 15%;
+}
+
+/* ▼ 2カラム目（リンク先）：そのまま維持 */
+th:nth-child(2) {
+  width: 45%;
+}
+
+/* ▼ 3カラム目（内容の紹介）：少し狭める */
+th:nth-child(3) {
+  width: 40%;
 }
 
 th {
