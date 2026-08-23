@@ -2,8 +2,8 @@ body {
   font-family: sans-serif;
   color: #333;
   background-color: #f7f9fa;
-  max-width: 800px;
-  margin: 40px auto;
+  max-width: 700px;
+  margin: 30px auto;
   padding: 0 20px;
   line-height: 1.6;
 }
@@ -12,18 +12,18 @@ h1 {
   text-align: center;
   color: #0070f3;
   border-bottom: 2px solid #0070f3;
-  padding-bottom: 10px;
+  padding-bottom: 8px;
 }
 
 .section {
   background-color: #ffffff;
-  padding: 24px;
+  padding: 20px;
   border-radius: 8px;
-  margin-top: 30px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  margin-top: 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
 }
 
-/* テーブルのスタイル */
+/* 提出用テーブルのスタイル */
 table {
   border-collapse: collapse;
   width: 100%;
@@ -32,7 +32,7 @@ table {
 
 th, td {
   border: 1px solid #dfe2e5;
-  padding: 10px 14px;
+  padding: 10px 12px;
   text-align: left;
 }
 
@@ -50,7 +50,7 @@ a:hover {
   text-decoration: underline;
 }
 
-/* ゲームエリアのスタイル */
+/* ●×ゲームのスタイル */
 .game-section {
   text-align: center;
 }
@@ -58,8 +58,10 @@ a:hover {
 #status {
   margin: 16px 0;
   color: #0070f3;
+  font-size: 20px;
 }
 
+/* 3×3のマス目配置 */
 .board {
   display: grid;
   grid-template-columns: repeat(3, 90px);
@@ -69,24 +71,26 @@ a:hover {
   margin: 20px auto;
 }
 
+/* 1つ1つのマス目の枠・大きさ */
 .cell {
-  background-color: #fbfcfe;
+  background-color: #ffffff;
   border: 2px solid #333;
   border-radius: 8px;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 36px;
+  font-size: 40px;
   font-weight: bold;
   cursor: pointer;
   user-select: none;
-  transition: background-color 0.2s;
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.05);
 }
 
 .cell:hover {
   background-color: #eef3f8;
 }
 
+/* リセットボタン */
 #reset-button {
   padding: 10px 24px;
   font-size: 16px;
@@ -96,7 +100,6 @@ a:hover {
   border: none;
   border-radius: 6px;
   cursor: pointer;
-  transition: background-color 0.2s;
 }
 
 #reset-button:hover {

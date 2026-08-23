@@ -1,11 +1,11 @@
 'use strict';
 
-// 盤面の状態
+// 盤面の状態（9マス分の配列）
 let board = ['', '', '', '', '', '', '', '', ''];
 let currentPlayer = '○';
 let isGameActive = true;
 
-// 勝利パターンの定義（横・縦・斜め）
+// 勝利パターン（横3列、縦3列、斜め2列）
 const winPatterns = [
   [0, 1, 2],
   [3, 4, 5],
@@ -17,27 +17,30 @@ const winPatterns = [
   [2, 4, 6]
 ];
 
-// 要素の取得
+// HTML要素の取得
 const statusDisplay = document.getElementById('status');
 const cells = document.querySelectorAll('.cell');
 const resetButton = document.getElementById('reset-button');
 
-// セルクリック時の処理
+// マスをクリックしたときの処理
 function handleCellClick(event) {
   const clickedCell = event.target;
   const clickedIndex = parseInt(clickedCell.getAttribute('data-index'));
 
+  // すでにマークがある、またはゲーム終了時はクリック無効
   if (board[clickedIndex] !== '' || !isGameActive) {
     return;
   }
 
+  // 盤面配列と画面を更新
   board[clickedIndex] = currentPlayer;
   clickedCell.innerText = currentPlayer;
 
+  // 勝敗・引き分け判定
   checkResult();
 }
 
-// 勝敗判定
+// 勝敗・引き分け判定
 function checkResult() {
   let roundWon = false;
 
@@ -55,12 +58,14 @@ function checkResult() {
     return;
   }
 
+  // 引き分け判定
   if (!board.includes('')) {
     statusDisplay.innerText = '引き分けです！ 🤝';
     isGameActive = false;
     return;
   }
 
+  // プレイヤー交代
   currentPlayer = currentPlayer === '○' ? '×' : '○';
   statusDisplay.innerText = `${currentPlayer} のターンです`;
 }
@@ -76,7 +81,7 @@ function resetGame() {
   });
 }
 
-// イベントリスナの登録
+// 各マスとボタンにクリックイベントを設定
 cells.forEach(cell => {
   cell.addEventListener('click', handleCellClick);
 });
