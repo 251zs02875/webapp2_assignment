@@ -65,11 +65,27 @@ a:hover {
   cursor: pointer;
 }
 
+#start-button {
+  padding: 10px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+  background-color: #0070f3;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+#start-button:hover {
+  background-color: #005bb5;
+}
+
 #status {
-  margin: 16px 0;
+  margin: 12px 0;
   color: #0070f3;
-  font-size: 20px;
-  min-height: 30px;
+  font-size: 18px;
+  min-height: 28px;
 }
 
 /* 盤面 */
@@ -79,7 +95,7 @@ a:hover {
   grid-template-rows: repeat(3, 90px);
   gap: 8px;
   justify-content: center;
-  margin: 20px auto;
+  margin: 16px auto;
 }
 
 .cell {
@@ -98,19 +114,4 @@ a:hover {
 
 .cell:hover {
   background-color: #eef3f8;
-}
-
-#reset-button {
-  padding: 10px 24px;
-  font-size: 16px;
-  font-weight: bold;
-  color: #fff;
-  background-color: #0070f3;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-#reset-button:hover {
-  background-color: #005bb5;
 }

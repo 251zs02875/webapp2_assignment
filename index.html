@@ -49,9 +49,12 @@
           <input type="radio" name="player-turn" value="second"> あなたが後攻（×）
         </label>
       </div>
+
+      <!-- ゲーム開始ボタン -->
+      <button id="start-button">ゲームを始める</button>
       
       <!-- 手番・勝敗メッセージ -->
-      <h3 id="status">あなたのターンです（○）</h3>
+      <h3 id="status">「ゲームを始める」ボタンを押してください</h3>
 
       <!-- 3×3のマス目 -->
       <div id="board" class="board">
@@ -65,9 +68,6 @@
         <div class="cell" data-index="7"></div>
         <div class="cell" data-index="8"></div>
       </div>
-
-      <!-- リセットボタン -->
-      <button id="reset-button">ゲームをやり直す</button>
     </section>
 
     <script src="game.js"></script>
